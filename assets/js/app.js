@@ -210,14 +210,39 @@ if (document.querySelector(".swiper")) {
       },
     },
   });
-  let clientSwiper = new Swiper(".clientSwiper", {
-    navigation: {
-      nextEl: ".client-next",
-      prevEl: ".client-prev",
+let clientSwiper = new Swiper(".clientSwiper", {
+  loop: true,
+  autoplay: {
+    delay: 3000,
+    disableOnInteraction: false,
+  },
+
+  navigation: {
+    nextEl: ".client-next",
+    prevEl: ".client-prev",
+  },
+
+  slidesPerView: 1,
+  spaceBetween: 20,
+
+  breakpoints: {
+    576: {
+      slidesPerView: 2,
     },
-    loop: true,
-    autoplay: true,
-  });
+    768: {
+      slidesPerView: 3,
+    },
+    992: {
+      slidesPerView: 4,
+    },
+    1200: {
+      slidesPerView: 5,
+    },
+    1400: {
+      slidesPerView: 6,
+    },
+  },
+});
   let logoSwiper2 = new Swiper(".logo-slider-2", {
     autoplay: {
       delay: 1,
@@ -900,3 +925,34 @@ var __webpack_exports__ = {};
  Fancybox.bind("[data-fancybox]", {
                
             });
+
+            document.addEventListener("DOMContentLoaded", function () {
+ 
+  // MAIN TABS
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabBtns.forEach(b => b.classList.remove("active"));
+      tabPanels.forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+ 
+  // CASE TABS (per panel)
+  document.querySelectorAll(".tab-panel").forEach(panel => {
+    const caseBtns = panel.querySelectorAll(".case-btn");
+    const tabId = panel.id;
+    caseBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        caseBtns.forEach(b => b.classList.remove("active"));
+        panel.querySelectorAll(".case-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = panel.querySelector("#case-" + tabId + "-" + btn.dataset.case);
+        if (target) target.classList.add("active");
+      });
+    });
+  });
+ 
+});
